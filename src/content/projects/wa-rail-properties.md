@@ -53,7 +53,7 @@ Rail access cannot be retrofitted. The cost and complexity of building a new spu
 
 ## What's in the build
 
-- Map-first single-page tool: 100vh MapLibre map with glass-panel overlays for filter, basemap toggle, and rail-network visibility
+- Map-first single-page tool: 100vh MapLibre map with glass-panel overlays for the parcel filter, basemap toggle, and rail-network filters by railroad class and track type
 - Slide-out drawer (right) holds narrative — overview, key findings, methodology, notes
 - Light / Satellite basemap toggle (OpenFreeMap Positron + Esri World Imagery), with foreground line colors auto-adapting for satellite contrast
 - 5 industry-tier toggles (multi-select) plus a 15-industry drill-down list
