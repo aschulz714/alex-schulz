@@ -1,108 +1,74 @@
 ---
 title: Controlled Close Automation
-blurb: An internal app for month-end close, built in my current role at a marketplace company, that turns recurring close tasks into validated, reviewable, and auditable workflows.
-description: An internal system I designed and built in my current role at a marketplace company — recurring journal-entry and close processes prepared, validated, approved, posted, and logged without removing human control. Described here in generalized form.
+blurb: Python scripts, built with AI, for more than 20 recurring month-end close tasks, and a desktop invoicing tool a coworker can run. Built in my current role at a marketplace company.
+description: Python scripts and a desktop invoicing tool I built with AI in my current role at a marketplace company. Code does the arithmetic, the source files are checked before anything is built, and a person reviews and posts. Described here in generalized form.
 category: ai-automation
 projectType: automation
 year: 2026
 plate: 1
 figure:
   src: figures/close-automation.svg
-  alt: Diagram of the close workflow, prepare, preview, approve, post, close, with a rejection loop and an audit log
+  alt: Diagram of the close workflow, pull, check, build, review, post, with blockers sent back to the source and a record kept of every run
   caption: The workflow in generalized form. No company data is shown.
   ratio: '16/7'
 tech:
   - Python
-  - Streamlit
-  - Pandas
-  - SQLite
-  - Schema contracts
-  - API integration design
-status: Internal prototype
-role: Workflow designer, product architect, and builder
+  - pandas
+  - openpyxl
+  - Tkinter
+  - SQL
+  - Claude Code
+status: In monthly use
+role: Designer and builder
 scale:
-  - 20 recurring close tasks organized in one app
-  - Two working journal-entry preparers and ten extensible workflow stubs
-  - ERP posting, approval, and close-platform integrations modeled end to end
+  - Python scripts, built with AI, for more than 20 recurring close tasks
+  - Journal entries, invoices, and account reconciliations
+  - A desktop invoicing tool built so a coworker can run it
 proof:
-  - Versioned input schemas block malformed source files
-  - Deterministic journal-entry preparation and balanced-line review
-  - Idempotency prevents duplicate posting
-  - Every preparation, posting, approval, and completion event enters an audit log
+  - The invoicing tool checks the source files before it builds anything
+  - No import file until a person approves the review; a changed source file means a new review
+  - Each run is saved in its own folder with a record of its inputs, totals, and outputs
+  - An inherited revenue process was rebuilt in Python and tied to a year of posted results before its first live close
 artifact:
-  label: Internal workflow system
-  detail: A four-view Streamlit application with a close checklist, journal-entry runner, period dashboard, and audit log.
+  label: Desktop invoicing tool
+  detail: A window a coworker opens with a double-click. Pick the month, run the check, read the review package, then create the import file.
 caseStudy:
-  question: How can a finance team automate recurring close work without sacrificing review, approvals, or auditability?
-  data: A registry of recurring close tasks, source-system exports, versioned schema contracts, and journal-entry preparation rules.
-  method: Separate deterministic preparation from posting, validate every input, preview entries before release, route approvals by policy, reject duplicate batches, and log the full lifecycle.
-  signal: The valuable automation is not a single script; it is the shared checks, approvals, and log that make many scripts safe, visible, and reusable.
-  why: It shows how domain knowledge, software design, and automation controls combine in a system that a real operations team could adopt.
+  question: How can recurring close work be automated so every number can be checked and someone else can run it?
+  data: The monthly source exports each task already uses, and the totals those systems report.
+  method: Write each calculation as a script that runs the same way every month, check the inputs before building anything, stop on anything that fails, and leave review and posting to a person.
+  signal: The value is not one script; it is the same checks on every script, so each one can be trusted and handed off.
+  why: It is the work I do every month, and it puts accounting judgment and software built with AI in the same place.
 featured: true
 featuredRank: 1
 ---
 
 ## The problem
 
-In most finance teams, recurring close work starts as a collection of spreadsheets, exports, scripts, checklists, and manual journal entries. Individual tasks may be partially automated, but the overall process still depends on memory: which file to run, which period to select, who must review the result, whether a batch has already posted, and where the evidence lives.
+In most finance teams, recurring close work starts as a collection of spreadsheets, exports, and manual journal entries. Each task depends on memory: which file to use, which period to pick, who reviews the result, and where the evidence lives.
 
 A marketplace makes this harder. Its revenue arrives as tens of thousands of transactions, not a handful of invoices, so close work has to be checked by rule, not by eye.
 
-The project asks what happens when those isolated scripts are treated as components in a controlled operating system.
+## The scripts
 
-## The method in daily use
+I have built Python scripts with AI for more than 20 of my recurring close tasks, from journal entries and invoices to account reconciliations. I use them in my close every month. AI writes the code. The code does the arithmetic, so the same files give the same answer every time, and I review the result before anything is posted.
 
-The app described below is a prototype, but the rule behind it runs my close today. In September 2026 I took over a monthly revenue process from a colleague. Before running a close on it, I had AI rebuild the workbook's calculations in Python and checked the rebuild against a year of past months; the totals tied in every one. It has run beside the workbook as a cross-check on each close since.
+In September 2026 I took over a monthly revenue process from a colleague. Before running a close on it, I had AI rebuild the workbook's calculations in Python and checked the rebuild against a year of past months; the totals tied in every one. It has run beside the workbook as a cross-check on each close since.
 
-I also teach it. I lead the monthly AI sessions for my company's accounting and finance team, and in November 2026 I presented this method at a company-wide AI session.
+## The invoicing tool
 
-## The system
+One monthly invoicing process needed to be something a coworker could run, not only me. I built it as a desktop tool: a small window that opens with a double-click and needs only Python, with no other installs and no admin rights.
 
-The app brings twenty recurring close tasks into one place. A preparer can open an eligible task, validate a source export, generate the proposed journal entry, inspect totals and line detail, and then send the approved payload to a modeled ERP endpoint. The close checklist updates from the same state rather than from a second manual process.
+1. **Check** -- pick the month and run a read-only check of the source files. Anything that must be fixed is listed, and the final file is not built until it is fixed.
+2. **Review** -- the tool builds a review package: the invoice workbook, a billing review, and a list of source exceptions. It deliberately contains no import file.
+3. **Confirm** -- once the review is right, the tool creates the import file. If any source file changed after the review, it refuses and asks for a new review.
+4. **Import** -- a person imports the file. The tool never posts anything itself.
 
-Four views make the lifecycle visible:
+Every run is saved in its own folder with a record of its input files, totals, and outputs. A failed run is set aside so it can't be mistaken for a good one. The tests include a full month's tie-out and a failed run.
 
-1. **Close checklist** -- task ownership, timing, status, and links into automated runs.
-2. **Journal-entry runner** -- source validation, preparation, balancing, approval preview, and posting.
-3. **Period dashboard** -- batches, states, pending approvals, and completed work.
-4. **Audit log** -- an append-only record of the actions that changed the process state.
+## Teaching it
 
-## Architecture
-
-```text
-Source export
-    |
-Versioned schema validation
-    |
-Deterministic JE preparer
-    |
-Human review of totals and lines
-    |
-Approval policy
-    |
-Idempotent ERP posting adapter
-    |
-Close-platform update + audit log
-```
-
-The prototype uses local mocks for the ERP and close-management APIs, allowing the contracts, failure behavior, and user journey to be tested without production credentials.
-
-## Controls designed into the workflow
-
-- Invalid file shapes fail before preparation.
-- Proposed entries must balance before posting.
-- Unknown business partners are surfaced instead of silently mapped.
-- Batch identifiers prevent accidental duplicate posting.
-- High-value entries can be routed to an additional approval state.
-- Manual tasks remain visible and can be completed with an external entry reference.
-- Every state-changing action is recorded with a timestamp and actor.
+I lead the monthly AI sessions for my company's accounting and finance team, and in November 2026 I presented this method at a company-wide AI session.
 
 ## Where the AI belongs
 
-The core of this demo is deliberately deterministic. Posting, balancing, idempotency, and approval routing are rules with defined correct answers, so no model is allowed to improvise them. That is a design position, not a limitation: the first job in finance automation is deciding which steps must be deterministic and which genuinely require judgment.
-
-AI belongs at the edges, and the app is built to take it in: unmapped business partners become triage queues for suggested matches, proposed account mappings arrive as reviewable candidates rather than silent writes, and variance narratives can be drafted from posted results. Each of those enters the same validation, approval, and audit path as any other proposal — which is exactly what makes model assistance safe to add.
-
-## What this demonstrates
-
-The project is intentionally broader than an accounting script. It shows process discovery, reusable workflow architecture, state management, integration contracts, controls, and an interface designed around real operator decisions. The same pattern applies to other document-heavy and approval-heavy operational processes.
+AI writes the code and finds the data. It does not do the arithmetic and it does not post. Any step with one right answer, such as a total, a balance, or a match, is done by code that gives the same answer every time, and a person approves what goes into the books. The [method page](/alex-schulz/method/) has the full version.
