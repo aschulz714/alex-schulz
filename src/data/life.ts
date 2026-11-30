@@ -142,7 +142,7 @@ export const life: LifeEntry[] = [
   {
     when: '2026',
     title: 'Full-time on a revenue team',
-    body: 'Senior Accountant, Revenue, at Taskrabbit: on contract from July 2025, full-time since April 2026. The close cockpit on this site was built in this role.',
+    body: 'Senior Accountant, Revenue, at Taskrabbit: on contract from July 2025, full-time since April 2026. I lead the monthly AI sessions for the accounting and finance team and presented my method at a company-wide AI session in November 2026. The close cockpit on this site was built in this role.',
     place: 'Remote from WA',
     category: 'finance',
     href: '/work/close-automation',

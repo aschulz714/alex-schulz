@@ -50,6 +50,12 @@ A marketplace makes this harder. Its revenue arrives as tens of thousands of tra
 
 The project asks what happens when those isolated scripts are treated as components in a controlled operating system.
 
+## The method in daily use
+
+The cockpit below is a prototype, but the rule behind it runs my close today. In September 2026 I took over a monthly revenue process from a colleague. Before running a close on it, I had AI rebuild the workbook's calculations in Python and checked the rebuild against a year of past months; the totals tied in every one. It has run beside the workbook as a cross-check on each close since.
+
+I also teach it. I lead the monthly AI sessions for Taskrabbit's accounting and finance team, and in November 2026 I presented this method at a company-wide AI session.
+
 ## The system
 
 The system presents twenty recurring tasks in one close cockpit. A preparer can open an eligible task, validate a source export, generate the proposed journal entry, inspect totals and line detail, and then send the approved payload to a modeled ERP endpoint. The close checklist updates from the same state rather than from a second manual process.
