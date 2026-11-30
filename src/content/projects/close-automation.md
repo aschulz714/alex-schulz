@@ -1,11 +1,11 @@
 ---
 title: Controlled Close Automation
-blurb: An internal finance-operations cockpit, built in my role at Taskrabbit, that turns recurring close tasks into validated, reviewable, and auditable workflows.
-description: An internal system I designed and built in my role at Taskrabbit — recurring journal-entry and close processes prepared, validated, approved, posted, and logged without removing human control. Described here in generalized form.
+blurb: An internal finance-operations cockpit, built in my current role at a marketplace company, that turns recurring close tasks into validated, reviewable, and auditable workflows.
+description: An internal system I designed and built in my current role at a marketplace company — recurring journal-entry and close processes prepared, validated, approved, posted, and logged without removing human control. Described here in generalized form.
 category: ai-automation
 projectType: automation
 year: 2026
-plate: 2
+plate: 1
 figure:
   src: figures/close-automation.svg
   alt: Schematic of the close control plane, prepare, preview, approve, post, close, with a rejection loop and an audit log
@@ -54,7 +54,7 @@ The project asks what happens when those isolated scripts are treated as compone
 
 The cockpit below is a prototype, but the rule behind it runs my close today. In September 2026 I took over a monthly revenue process from a colleague. Before running a close on it, I had AI rebuild the workbook's calculations in Python and checked the rebuild against a year of past months; the totals tied in every one. It has run beside the workbook as a cross-check on each close since.
 
-I also teach it. I lead the monthly AI sessions for Taskrabbit's accounting and finance team, and in November 2026 I presented this method at a company-wide AI session.
+I also teach it. I lead the monthly AI sessions for my company's accounting and finance team, and in November 2026 I presented this method at a company-wide AI session.
 
 ## The system
 

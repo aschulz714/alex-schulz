@@ -74,6 +74,10 @@ const projects = defineCollection({
       .default({}),
     /** Embed the live demo as an iframe on the project page (button link is always shown). */
     embedDemo: z.boolean().default(true),
+    /** Show the live demo in place of the main figure at the top of the page, with no separate demo button. */
+    demoFirst: z.boolean().default(false),
+    /** Caption under the live demo when demoFirst is on. */
+    demoCaption: z.string().optional(),
     /** Keep the entry on disk but off the site (no page, no card). */
     hidden: z.boolean().default(false),
     featured: z.boolean().default(false),

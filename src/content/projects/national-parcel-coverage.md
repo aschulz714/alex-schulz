@@ -5,7 +5,7 @@ description: A national data system that acquires, normalizes, validates, and ma
 category: data-systems
 projectType: data-system
 year: 2026
-plate: 1
+plate: 2
 figure:
   src: figures/parcel-coverage-us.jpg
   alt: Choropleth of every US county by parcel-record status, in the bulk store, viewer-only portal, or no public source
@@ -43,6 +43,8 @@ links:
   repo: https://github.com/aschulz714/us-parcel-coverage
   demo: https://aschulz714.github.io/us-parcel-coverage/
 embedDemo: false
+demoFirst: true
+demoCaption: 'The live county map. Zoom in to see parcel outlines; click a parcel for its details.'
 featured: true
 featuredRank: 2
 ---

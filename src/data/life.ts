@@ -134,15 +134,15 @@ export const life: LifeEntry[] = [
   },
   {
     when: '2025',
-    title: 'Consulting, then Taskrabbit',
-    body: 'Cash-flow modeling for a private trust holding a self-storage portfolio; then a state and local tax (SALT) contract at Taskrabbit, followed by its revenue accounting.',
+    title: 'Consulting, then a marketplace',
+    body: 'Cash-flow modeling for a private trust holding a self-storage portfolio; then a state and local tax (SALT) contract at a marketplace company, followed by its revenue accounting.',
     place: 'Remote from WA',
     category: 'finance',
   },
   {
     when: '2026',
     title: 'Senior Accountant, Revenue',
-    body: 'Senior Accountant, Revenue, at Taskrabbit: on contract from July 2025, full-time since April 2026. I lead the monthly AI sessions for the accounting and finance team and presented my method at a company-wide AI session in November 2026. The close cockpit on this site was built in this role.',
+    body: 'Senior Accountant, Revenue, at a marketplace company: on contract from July 2025, full-time since April 2026. I lead the monthly AI sessions for the accounting and finance team and presented my method at a company-wide AI session in November 2026. The close cockpit on this site was built in this role.',
     place: 'Remote from WA',
     category: 'finance',
     href: '/work/close-automation',
