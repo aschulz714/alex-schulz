@@ -26,41 +26,6 @@ export const categoryLabel: Record<LifeCategory, string> = {
 
 export const life: LifeEntry[] = [
   {
-    when: 'Origin',
-    title: 'Honolulu to Everett',
-    body: 'Born in Honolulu and raised in Everett, Washington.',
-    place: 'Honolulu → Everett, WA',
-    category: 'origin',
-  },
-  {
-    when: 'Summers',
-    title: 'Summers backstage',
-    body: 'Childhood summers in Hawaii around my uncle\'s backstage catering business on Oahu, which cooked for touring acts for more than thirty years.',
-    place: 'Oahu, HI',
-    category: 'entertainment',
-  },
-  {
-    when: 'Everett High',
-    title: 'Valedictorian',
-    body: 'Graduated first in my class at Everett High School.',
-    place: 'Everett, WA',
-    category: 'origin',
-  },
-  {
-    when: 'Trinity',
-    title: 'The detour',
-    body: 'Two years at Trinity University in San Antonio, then a detour into work before finishing my degree at Washington State.',
-    place: 'San Antonio, TX',
-    category: 'origin',
-  },
-  {
-    when: '2011',
-    title: 'APEC, and The Amazing Race',
-    body: 'Setting up umbrellas for Secret Service perimeter positions at the 2011 APEC meeting for Showcall USA. On another Hawaii stay, production assistant and driver for host Phil Keoghan on the season 20 finale of The Amazing Race.',
-    place: 'Honolulu, HI',
-    category: 'entertainment',
-  },
-  {
     when: '2014',
     title: '7 Minutes',
     body: 'First IMDb credit: production accounting on a crime thriller directed by Jay Martin.',
