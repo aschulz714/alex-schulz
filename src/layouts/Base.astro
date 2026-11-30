@@ -81,7 +81,7 @@ const nav: { key: NonNullable<Props['current']>; label: string; href: string }[]
               {item.label}
             </a>
           ))}
-          {resumeUrl && <a href={resumeUrl} class="nav-link hidden sm:inline-block">Resume</a>}
+          {resumeUrl && <a href={resumeUrl} class="nav-link hidden sm:inline-block" target="_blank" rel="noopener">Resume</a>}
           <a href={`mailto:${email}`} class="btn ml-1 !min-h-9 !px-3 !py-2 text-xs sm:ml-2">Contact</a>
         </div>
       </nav>
@@ -106,7 +106,7 @@ const nav: { key: NonNullable<Props['current']>; label: string; href: string }[]
             <li><a class="foot-link hover:text-signal" href={`${base}/work`}>Work · selected projects</a></li>
             <li><a class="foot-link hover:text-signal" href={`${base}/about`}>Story · how I got here</a></li>
             <li><a class="foot-link hover:text-signal" href={`${base}/method`}>Method · finance work with an AI agent</a></li>
-            {resumeUrl && <li><a class="hover:text-signal" href={resumeUrl}>Resume (PDF)</a></li>}
+            {resumeUrl && <li><a class="hover:text-signal" href={resumeUrl} target="_blank" rel="noopener">Resume (PDF)</a></li>}
           </ul>
         </div>
         <div>
