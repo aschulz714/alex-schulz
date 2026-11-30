@@ -7,11 +7,19 @@ projectType: data-system
 year: 2026
 plate: 4
 figure:
-  src: figures/item2-footprint.jpg
-  alt: North America map with geocoded facility candidates from SEC filings as sage dots and verified assets as red markers
-  caption: Geocoded facility candidates (sage, sized by count) and verified assets (red), North America.
-  ratio: '1767/1500'
-  source: item2 database, Sep 2026
+  src: figures/item2-facility-map.jpg
+  alt: The Item2 facility map, with a list of facilities by company on the left, a map of North America with 43 points labeled by stock ticker in the middle, and a how-to-read panel on the right
+  caption: "The Item2 facility map: 43 facilities from 25 companies' annual reports, each shown only after three location checks run by an AI reviewer."
+  ratio: '1520/889'
+  fit: cover
+  source: 'Item2 facility map, data snapshot 2026-11-26. Basemap: U.S. Geological Survey.'
+gallery:
+  - src: figures/item2-facility-detail.jpg
+    alt: One facility selected on the Item2 map, a power plant in Louisiana, with the sentence from the annual report that names it, its coordinates and their source, and a dated aerial photo
+    caption: One facility selected. The panel quotes the sentence in the annual report, gives the coordinates and where they come from, and shows the dated aerial photo the location was checked against.
+    ratio: '1360/851'
+    fit: cover
+    source: 'Item2 facility map, data snapshot 2026-11-26. Basemap: U.S. Geological Survey.'
 tech:
   - Python
   - FastAPI
