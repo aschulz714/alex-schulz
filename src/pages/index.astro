@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PlateCard from '../components/PlateCard.astro';
-import Figure from '../components/Figure.astro';
 import Method from '../components/Method.astro';
 import CTA from '../components/CTA.astro';
 
@@ -89,36 +88,6 @@ const background: [string, string, string][] = [
   </section>
 
   <Method />
-
-  <!-- Story teaser -->
-  <section class="shell py-14 md:py-20">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.2fr] md:items-center md:gap-14">
-      <Figure
-        figure={{
-          src: 'images/industrial-map-of-washington.jpeg',
-          alt: 'Framed Industrial Map of the State of Washington, circa 1940, from the family dairy farm in Custer, WA',
-          caption: 'Industrial Map of Washington, c. 1940. Custer, WA.',
-          ratio: '4/3',
-        }}
-        label="Frontispiece"
-      />
-      <div>
-        <div class="atlas-rule !justify-start"><span>Story</span></div>
-        <h2 class="display mt-6 text-3xl md:text-4xl">Books and maps.</h2>
-        <p class="copy mt-4 text-base">
-          Ten years of accounting in film production, Paul Allen's family office, real-estate
-          development, aerospace, and a marketplace, plus a master's in geospatial intelligence and a
-          certificate in digital mapping. Most of what I build puts the two together: what the books
-          say, and where the assets actually are. The map here hung on the porch of a family dairy
-          farm in Custer, Washington.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
-          <a href={`${base}/about#timeline`} class="link-arrow">The timeline <span class="arrow" aria-hidden="true">-&gt;</span></a>
-          <a href={`${base}/about`} class="link-arrow">How I got here <span class="arrow" aria-hidden="true">-&gt;</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <CTA />
 </Base>
