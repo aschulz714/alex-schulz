@@ -5,21 +5,22 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://aschulz714.github.io',
-  base: '/alex-schulz',
+  site: 'https://alexjschulz.com',
+  // Served at the root of alexjschulz.com (custom domain on GitHub Pages since 2026-11-30).
+  base: '/',
   // Addresses of project pages that are no longer published. They forward to the Work page.
   redirects: {
-    '/work/pacific-county-timber': '/alex-schulz/work',
-    '/work/court-finder': '/alex-schulz/work',
-    '/work/early-maps': '/alex-schulz/work',
-    '/work/hodego': '/alex-schulz/work',
-    '/work/north-kai-franchise-index': '/alex-schulz/work',
-    '/work/options-pages': '/alex-schulz/work',
-    '/work/private-jet-tracker': '/alex-schulz/work',
-    '/work/rail-served-national': '/alex-schulz/work',
-    '/work/satellite-commodities': '/alex-schulz/work',
-    '/work/tennis-patterns': '/alex-schulz/work',
-    '/work/wealth-atlas': '/alex-schulz/work',
+    '/work/pacific-county-timber': '/work',
+    '/work/court-finder': '/work',
+    '/work/early-maps': '/work',
+    '/work/hodego': '/work',
+    '/work/north-kai-franchise-index': '/work',
+    '/work/options-pages': '/work',
+    '/work/private-jet-tracker': '/work',
+    '/work/rail-served-national': '/work',
+    '/work/satellite-commodities': '/work',
+    '/work/tennis-patterns': '/work',
+    '/work/wealth-atlas': '/work',
   },
   vite: {
     plugins: [tailwindcss()],

@@ -71,4 +71,4 @@ I lead the monthly AI sessions for my company's accounting and finance team, and
 
 ## Where the AI belongs
 
-AI writes the code and finds the data. It does not do the arithmetic and it does not post. Any step with one right answer, such as a total, a balance, or a match, is done by code that gives the same answer every time, and a person approves what goes into the books. The [method page](/alex-schulz/method/) has the full version.
+AI writes the code and finds the data. It does not do the arithmetic and it does not post. Any step with one right answer, such as a total, a balance, or a match, is done by code that gives the same answer every time, and a person approves what goes into the books. The [method page](/method/) has the full version.
