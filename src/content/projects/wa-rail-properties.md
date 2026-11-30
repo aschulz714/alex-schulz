@@ -23,6 +23,7 @@ scale:
   - $9.4B assessed, across the 518 parcels with a value above zero
 proof:
   - Live map and public repository
+  - Every parcel without a mapped spur nearby checked on satellite imagery; the 9 removed are listed with their reasons
   - Every statistic computed in the page from the loaded GeoJSON
   - No tracking, API keys, or third-party tokens
 artifact:
@@ -31,7 +32,7 @@ artifact:
 caseStudy:
   question: Where are the rail-served industrial parcels in Washington, and what do they reveal about industrial-real-estate concentration?
   data: BTS NARN rail network, WA State GIS parcel layer, county assessor records.
-  method: Python spatial intersection of parcels with rail centerlines, manual review for false positives, MapLibre client for interactive exploration.
+  method: Python spatial intersection of parcels with rail centerlines and manual review (2022); in 2026, a cross-check against OpenStreetMap spur and siding track, with the 39 parcels that had no mapped spur nearby reviewed on satellite imagery and 9 removed. MapLibre client for interactive exploration.
   signal: A complete public-facing inventory of a scarce industrial real-estate category — rail access cannot be retrofitted, so the existing 662 parcels are effectively the universe.
   why: Rail-connected industrial real estate is structurally fixed inventory; concentration patterns in this dataset are the kind of pattern an analyst would want to see.
 links:
