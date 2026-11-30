@@ -10,7 +10,7 @@
   <rect width="1600" height="700" fill="url(#grid)"/>
 
   <!-- title strip -->
-  <text x="60" y="70" font-size="18" fill="#66717c" font-family="Geist Mono Variable, Consolas, monospace" letter-spacing="2">CONTROL PLANE · GENERALIZED</text>
+  <text x="60" y="70" font-size="18" fill="#66717c" font-family="Geist Mono Variable, Consolas, monospace" letter-spacing="2">CLOSE WORKFLOW · GENERALIZED</text>
   <text x="60" y="118" font-size="36" fill="#17222e" font-weight="600">Deterministic preparation, gated release, full audit trail.</text>
 
   <!-- stage boxes -->
