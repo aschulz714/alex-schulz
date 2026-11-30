@@ -13,7 +13,6 @@ import runStopped from '../../examples/receipts-accrual/evidence/run-stopped.txt
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const exampleUrl = 'https://github.com/aschulz714/alex-schulz/tree/main/examples/receipts-accrual';
 
-const checks = scriptSource.split(/# --- checks ---\r?\n/)[1].split('# --- end checks ---')[0].trimEnd();
 const testCount = (testSource.match(/^\s+def test_/gm) ?? []).length;
 const control = Object.fromEntries(
   controlSource
@@ -26,7 +25,7 @@ const command = `python accrue_receipts.py --month ${control.period}`;
 
 const split: [string, string][] = [
   ["I decide what's needed", 'The question, the system it comes from, and the period.'],
-  ['The agent builds the route', 'It writes the query, the script, and the first draft of the explanation.'],
+  ['The agent writes the code', 'It writes the query and the script, and drafts the explanation.'],
   ['Code does the arithmetic', 'Run it twice on one file and the answer is the same.'],
 ];
 
@@ -150,22 +149,13 @@ const stack = ['Claude', 'MCP', 'Python', 'SQL'];
         <p>
           Where a system has a connector, the agent reaches it through MCP (the Model Context
           Protocol), the open standard that lets an AI assistant use other software. A connector
-          exposes a handful of tools for one system: look something up, read a record, run a
-          query.
+          signs in as me, so the agent sees only what my login can see. Most connector tools only
+          read; the few that can write are used only on my say, one write at a time.
         </p>
         <p>
-          A connector signs in as me. Whatever my login and role are allowed to see, the agent can
-          see, and no more. Most connector tools only read. The few that can write are used only on
-          my say, one write at a time.
-        </p>
-        <p>
-          A script can't use a connector, and that keeps the two jobs apart. However the rows
-          arrive, they are saved as a file first, and the script does its math on the file. The
-          total it has to match reaches it the same way.
-        </p>
-        <p>
-          Once a query is right, it is saved and used again. The same question gets asked the same
-          way every month.
+          A script never uses a connector. However the rows arrive, they are saved as a file first,
+          and the script does its math on the file. Once a query is right, it is saved and reused,
+          so the same question gets asked the same way every month.
         </p>
 
         <h2 id="the-bar">Finished means someone else can run it.</h2>
@@ -201,10 +191,6 @@ const stack = ['Claude', 'MCP', 'Python', 'SQL'];
           repeated receipt, a receipt from another month and a quantity that isn't a number. Run it
           twice and the two output files are identical, byte for byte.
         </p>
-        <details class="my-5 border-y border-rule-soft py-3">
-          <summary class="cursor-pointer text-[0.95rem] font-semibold text-ink">The checks, in Python</summary>
-          <Code code={checks} lang="python" />
-        </details>
         <p>
           The script, its sample files, its tests and its runbook are in
           <a href={exampleUrl} target="_blank" rel="noopener noreferrer">this site's repository</a>.
@@ -236,19 +222,14 @@ const stack = ['Claude', 'MCP', 'Python', 'SQL'];
         </ul>
 
         <h2 id="context">What the agent knows before it starts.</h2>
-        <ul>
-          <li><strong>A short context file,</strong> loaded every session: the facts every task needs.</li>
-          <li><strong>Rules tied to a folder,</strong> which load only when the work is in that folder.</li>
-          <li><strong>Reference material,</strong> opened when a task calls for it and not before.</li>
-          <li><strong>A saved procedure for a recurring task:</strong> its steps, its checks, its scripts, and the points where it must stop for a person.</li>
-        </ul>
         <p>
-          The rules come from mistakes. When the agent gets something wrong and I correct it, the
-          correction is saved as a note along with what happened. Notes that keep proving useful
-          are promoted into a standing rules file the agent reads when a session opens, and a check
-          at that moment tells me when newer notes are waiting. That file holds
-          36 rules today. Most began as a correction. A few were proposed by the agent and approved
-          by me.
+          Each session starts with a short file of the facts every task needs, plus the rules for the
+          folder the work is in. A recurring task also has a saved procedure: its steps, its checks,
+          and the points where it must stop for a person.
+        </p>
+        <p>
+          The rules come from mistakes. When I correct the agent, the correction is saved, and the
+          ones that keep proving useful become standing rules it reads at the start of every session.
         </p>
 
         <h2 id="standard">The standard behind all of it.</h2>
