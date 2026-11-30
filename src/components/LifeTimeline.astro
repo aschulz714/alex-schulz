@@ -1,6 +1,9 @@
 ---
 import { life, categoryLabel } from '../data/life';
 
+// Newest first: the most relevant stops lead.
+const ordered = [...life].reverse();
+
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const catCount = life.reduce<Record<string, number>>((acc, e) => {
   acc[e.category] = (acc[e.category] ?? 0) + 1;
@@ -14,7 +17,7 @@ const catCount = life.reduce<Record<string, number>>((acc, e) => {
     <div>
       <h2 class="display max-w-2xl text-3xl md:text-5xl">Timeline.</h2>
       <p class="copy mt-4 max-w-2xl text-base">
-        {life.length} stops, in order.
+        {life.length} stops, newest first.
       </p>
     </div>
     <ul class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-ink-soft" aria-label="Legend">
@@ -29,7 +32,7 @@ const catCount = life.reduce<Record<string, number>>((acc, e) => {
 
   <ol class="tl mt-12" id="life-timeline">
     <div class="tl-rail" aria-hidden="true"><div class="tl-progress" id="tl-progress"></div></div>
-    {life.map((entry, index) => (
+    {ordered.map((entry, index) => (
       <li class={`tl-item reveal ${index % 2 === 0 ? 'tl-left' : 'tl-right'}`}>
         <div class="tl-marker" aria-hidden="true">
           <span class={`tl-dot tl-dot-${entry.category}`}></span>

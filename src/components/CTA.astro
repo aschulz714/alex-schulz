@@ -31,6 +31,7 @@ const resumeUrl = resumePath ? `${base}/${resumePath}` : null;
         <div class="flex flex-wrap gap-3">
           {resumeUrl && <a href={resumeUrl} class="btn-ghost" target="_blank" rel="noopener">Resume</a>}
           <a href={contact.linkedIn} target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn</a>
+          <a href={contact.github} target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub</a>
           <a href={`mailto:${contact.email}`} class="btn">Email Alex</a>
         </div>
       </div>
