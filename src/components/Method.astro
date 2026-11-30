@@ -1,9 +1,9 @@
 ---
 const steps = [
-  ['01', 'Learn the operation', 'Understand the people, constraints, data, and decisions behind the visible task. Most of the edge is in what the operation already knows and has not written down.'],
-  ['02', 'Find the public record', 'Parcels, deeds, filings, permits, registries. Locate the source of truth, route around the vendor portal, and confirm the field actually holds what its name claims.'],
-  ['03', 'Build the system', 'Directed AI agents for implementation, Python for the pipeline, Git for the audit trail. Every route, join, and owner field gets re-verified by hand before it is trusted.'],
-  ['04', 'Publish with limits', 'State the finding, the method, and what was not checked.'],
+  ['01', 'Learn the job', 'Understand who does the work, what data they use, and what decisions it feeds. The most useful knowledge is usually what the team knows but has not written down.'],
+  ['02', 'Find the real source', 'Go to the record itself: the filing, the county property data, the ledger. Check that each field holds what its name says.'],
+  ['03', 'Build it with AI', 'AI agents write most of the code, Python runs the steps the same way every time, and Git keeps the history. I check every source and result myself before trusting it.'],
+  ['04', 'Publish with limits', 'Say what I found, how I found it, and what I did not check.'],
 ];
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 ---
@@ -13,10 +13,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
     <div class="atlas-rule"><span>Working method</span></div>
     <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[1fr_2fr] md:gap-14">
       <div>
-        <h2 class="display text-3xl md:text-4xl">Opportunity, then evidence.</h2>
+        <h2 class="display text-3xl md:text-4xl">How I work.</h2>
         <p class="copy mt-4 max-w-sm text-sm md:text-base">
-          The same four moves whether the object is a close process, a county assessor's
-          endpoint, or a public company's facility list.
+          The same four steps whether the job is a month-end close, county property records, or a
+          company's list of facilities.
         </p>
         <a href={`${base}/method`} class="link-arrow mt-5">How I run finance work with an AI agent <span class="arrow" aria-hidden="true">-&gt;</span></a>
       </div>
