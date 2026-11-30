@@ -39,7 +39,7 @@ links:
   demo: https://aschulz714.github.io/wa-rail-properties/
 embedDemo: false
 demoFirst: true
-demoCaption: 'The live map. Filter by industry, and click any dot to see the property.'
+demoCaption: 'The live map. Zoom in to see parcel outlines; filter by industry, and click a dot or outline for its details.'
 featured: true
 ---
 
