@@ -44,7 +44,7 @@ links:
   demo: https://aschulz714.github.io/us-parcel-coverage/
 embedDemo: false
 demoFirst: true
-demoCaption: 'The live county map. Zoom in to see parcel outlines; click a parcel for its details.'
+demoCaption: 'The live map opens on Seattle parcels: click one for its details, or choose Lower 48 above the map for the county view.'
 featured: true
 featuredRank: 2
 ---
