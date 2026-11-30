@@ -9,14 +9,24 @@ const resumeUrl = resumePath ? `${base}/${resumePath}` : null;
   <div class="shell">
     <div class="plate p-6 md:p-10">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-end">
-        <div>
-          <p class="eyebrow eyebrow-signal">Get in touch</p>
-          <h2 class="display mt-3 max-w-2xl text-3xl md:text-5xl">
-            Want to see any of this run? Write to me.
-          </h2>
-          <p class="copy mt-4 max-w-2xl text-base">
-            I'm happy to walk through how any of these were built. For Item2 or the trip app, email is the fastest way to reach me.
-          </p>
+        <div class="flex items-start gap-5">
+          <img
+            src={`${base}/images/alex-schulz.jpg`}
+            alt="Alex Schulz"
+            width="80"
+            height="80"
+            loading="lazy"
+            class="h-16 w-16 shrink-0 rounded-full border border-rule object-cover md:h-20 md:w-20"
+          />
+          <div>
+            <p class="eyebrow eyebrow-signal">Get in touch</p>
+            <h2 class="display mt-3 max-w-2xl text-3xl md:text-5xl">
+              Want to see any of this run? Write to me.
+            </h2>
+            <p class="copy mt-4 max-w-2xl text-base">
+              I'm happy to walk through how any of these were built. For Item2 or the trip app, email is the fastest way to reach me.
+            </p>
+          </div>
         </div>
         <div class="flex flex-wrap gap-3">
           {resumeUrl && <a href={resumeUrl} class="btn-ghost">Resume</a>}
