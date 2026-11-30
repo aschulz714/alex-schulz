@@ -38,6 +38,8 @@ links:
   repo: https://github.com/aschulz714/wa-rail-properties
   demo: https://aschulz714.github.io/wa-rail-properties/
 embedDemo: false
+demoFirst: true
+demoCaption: 'The live map. Filter by industry, and click any dot to see the property.'
 featured: true
 ---
 
