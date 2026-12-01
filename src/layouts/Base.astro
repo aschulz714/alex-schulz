@@ -142,5 +142,10 @@ const nav: { key: NonNullable<Props['current']>; label: string; href: string }[]
         revealables.forEach((element) => element.classList.add('is-visible'));
       }
     </script>
+
+    {/* Cloudflare Web Analytics: cookieless visit counts. Production builds only, so local dev visits aren't counted. */}
+    {import.meta.env.PROD && (
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8b1964e9a45c4e308bb2bb8b07b854c1"}'></script>
+    )}
   </body>
 </html>
