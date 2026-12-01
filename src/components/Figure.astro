@@ -19,9 +19,11 @@ export interface Props {
   eager?: boolean;
   frame?: boolean;
   class?: string;
+  /** Iframe only: load it on wide screens only (a small script sets src from data-wide-src). */
+  wideOnly?: boolean;
 }
 
-const { figure, label, eager = false, frame = true, class: className = '' } = Astro.props;
+const { figure, label, eager = false, frame = true, class: className = '', wideOnly = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const kind = figure.kind ?? 'image';
 const ratio = figure.ratio ?? '16/9';
@@ -33,7 +35,8 @@ const src = /^https?:\/\//.test(figure.src) ? figure.src : `${base}/${figure.src
     <div class="figure-well" style={`aspect-ratio: ${ratio};`}>
       {kind === 'iframe' ? (
         <iframe
-          src={src}
+          src={wideOnly ? undefined : src}
+          data-wide-src={wideOnly ? src : undefined}
           title={figure.alt}
           loading={eager ? 'eager' : 'lazy'}
           referrerpolicy="no-referrer-when-downgrade"

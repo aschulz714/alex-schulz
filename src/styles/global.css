@@ -238,6 +238,17 @@ body {
   color: var(--color-signal);
 }
 
+/* Phones: a picture of the live map that opens it full screen. */
+.demo-preview {
+  display: block;
+  height: 100%;
+}
+.demo-preview-cta {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+}
+
 /* Footer links: a taller tap area on phones. */
 .foot-link {
   display: inline-block;

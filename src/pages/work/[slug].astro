@@ -69,7 +69,7 @@ const repo = project.data.links.repo;
           <p class="lede mt-5 max-w-2xl text-base md:text-xl">{project.data.blurb}</p>
         </div>
         <div class="flex flex-col gap-3 lg:items-end">
-          {project.data.status && <span class="tag tag-sage">{project.data.status}</span>}
+          {project.data.status && <span class="tag tag-sage self-start lg:self-end">{project.data.status}</span>}
           <div class="flex flex-wrap gap-2 lg:justify-end">
             {demo && !project.data.demoFirst && <a href={demo} target="_blank" rel="noopener noreferrer" class="btn">Open the live demo</a>}
             {repo && <a href={repo} target="_blank" rel="noopener noreferrer" class="btn-ghost">Repository</a>}
@@ -83,11 +83,41 @@ const repo = project.data.links.repo;
 
     {demo && project.data.demoFirst ? (
       <section class="shell mt-10 md:mt-14">
-        <Figure
-          figure={{ kind: 'iframe', src: demo, alt: `${project.data.title} live map`, ratio: '1/1', caption: project.data.demoCaption ?? 'Live map.' }}
-          label={`Fig. ${roman}`}
-          eager={true}
-        />
+        {/* Wide screens: the live map, loaded only there. Phones: a map inside a small box shows
+            mostly its own panels and catches the finger while scrolling, so they get a picture
+            that opens the full-screen map instead. */}
+        <div class="hidden md:block">
+          <Figure
+            figure={{ kind: 'iframe', src: demo, alt: `${project.data.title} live map`, ratio: '1/1', caption: project.data.demoCaption ?? 'Live map.' }}
+            label={`Fig. ${roman}`}
+            eager={true}
+            wideOnly={true}
+          />
+        </div>
+        {project.data.figure && (
+          <figure class="md:hidden">
+            <div class="plate-frame">
+              <div class="figure-well" style={`aspect-ratio: ${project.data.figure.ratio ?? '16/9'};`}>
+                <a href={demo} target="_blank" rel="noopener noreferrer" class="demo-preview" aria-label={`Open the live map: ${project.data.title}`}>
+                  <img src={`${base}/${project.data.figure.src.replace(/^\/+/, '')}`} alt={project.data.figure.alt} class="fit-contain" loading="eager" decoding="async" />
+                  <span class="btn demo-preview-cta">Open the live map <span aria-hidden="true">-&gt;</span></span>
+                </a>
+              </div>
+            </div>
+            <figcaption class="figure-caption mt-2"><span><span class="text-signal">{`Fig. ${roman}`}</span><span aria-hidden="true"> · </span>Tap to open the live map full screen.</span></figcaption>
+          </figure>
+        )}
+        <script is:inline>
+          (function () {
+            var wide = window.matchMedia('(min-width: 768px)');
+            function load() {
+              if (!wide.matches) return;
+              document.querySelectorAll('iframe[data-wide-src]').forEach(function (f) { if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-wide-src')); });
+            }
+            load();
+            if (wide.addEventListener) wide.addEventListener('change', load); else if (wide.addListener) wide.addListener(load);
+          })();
+        </script>
         <p class="mt-2 text-sm"><a href={demo} target="_blank" rel="noopener noreferrer" class="link-arrow">Open the map full screen <span class="arrow" aria-hidden="true">-&gt;</span></a></p>
       </section>
     ) : project.data.figure && (
