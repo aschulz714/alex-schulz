@@ -1,6 +1,6 @@
 /** Contact points used by the header, footer, CTA, and Story page. */
 export const contact = {
-  email: 'alex.j.schulz@gmail.com',
+  email: 'alex@alexjschulz.com',
   linkedIn: 'https://www.linkedin.com/in/alex-schulz13/',
   github: 'https://github.com/aschulz714',
 };
